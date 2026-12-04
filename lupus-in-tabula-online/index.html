@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lupus in Tabula Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101014;--panel:#1b1b22;--panel2:#24242d;--line:#393943;--gold:#d4ad67;--text:#f2eee7;--muted:#a8a4a0;--red:#a83d42;--green:#517d5c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29232a 0,#101014 55%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+header{padding:22px 4vw;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-family:Cinzel,serif;color:var(--gold);font-size:clamp(20px,3vw,30px);letter-spacing:2px}.sub{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+main{max-width:1180px;margin:30px auto;padding:0 18px}.screen{display:none}.screen.active{display:block}.panel{background:linear-gradient(145deg,#22222a,#18181e);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 14px 40px #0005}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:600}h1{font-size:clamp(27px,4vw,42px);color:var(--gold);margin:0 0 8px}h2{font-size:21px;margin:0 0 16px}p{color:var(--muted);line-height:1.55}.hero{max-width:700px;margin:6vh auto;text-align:center}.hero p{max-width:560px;margin:10px auto 25px}
+input,select,textarea{width:100%;background:#111117;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--gold);color:#17130d;font-weight:700;cursor:pointer;font:inherit}.btn:hover{filter:brightness(1.1)}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:var(--red);color:white}.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.avatar-pick{display:flex;gap:8px;flex-wrap:wrap}.avatar{background:#111117;border:1px solid var(--line);padding:10px;border-radius:10px;font-size:23px;cursor:pointer}.avatar.selected{border-color:var(--gold);background:#44351e}
+.muted{color:var(--muted)}.small{font-size:12px}.pill{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:20px;font-size:11px;color:var(--muted)}.gold{color:var(--gold)}
+.player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}.player{background:#111117;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;min-width:0}.player .face{font-size:28px}.player.dead{opacity:.4;filter:grayscale(1)}.player .name{font-weight:600;overflow-wrap:anywhere;margin-top:5px}.player .status{font-size:11px;color:var(--muted);margin-top:5px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.game-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.chatbox{height:310px;overflow:auto;background:#111117;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px}.msg{font-size:13px;line-height:1.4}.msg b{color:var(--gold)}.msg .time{font-size:10px;color:#777;margin-left:6px}.chat-send{display:flex;gap:8px;margin-top:9px}.chat-send input{flex:1}.role-card{border:1px solid #735b35;background:#2c251b;border-radius:12px;padding:15px;margin:14px 0}.role-card h3{margin:0 0 5px;color:var(--gold)}.action-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.role-row{display:grid;grid-template-columns:1.2fr .8fr .8fr .9fr 40px;gap:8px;align-items:end;border-bottom:1px solid var(--line);padding:10px 0}.role-row label{margin-top:0}.role-row button{height:42px}
+.notice{padding:12px 14px;border-left:3px solid var(--gold);background:#d4ad6712;border-radius:5px;margin:12px 0;color:#e8d9bd}
+#error{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#8c3035;color:white;padding:12px 18px;border-radius:9px;display:none;z-index:10;max-width:90vw}
+footer{text-align:center;padding:30px;color:#777;font-size:11px}
+@media(max-width:760px){.two,.game-layout{grid-template-columns:1fr}.three{grid-template-columns:1fr}.role-row{grid-template-columns:1fr 1fr}.role-row button{grid-column:span 2}.hero{margin:3vh auto}header{padding:16px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">LUPUS IN TABULA</div><div class="sub">Il villaggio non dorme mai</div></div><div class="pill">MULTIPLAYER · FINO A 20</div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero panel">
+  <div style="font-size:52px">🌕</div><h1>La notte ha un segreto.</h1>
+  <p>Crea una stanza privata, invita i tuoi amici e scopri chi mente. I ruoli sono personalizzabili e il narratore è gestito dall'app.</p>
+  <div class="two" style="text-align:left">
+   <div><h2>Crea una partita</h2><label>Il tuo nome</label><input id="createName" maxlength="24" placeholder="Es. Domenico"><label>Il tuo avatar</label><div class="avatar-pick" id="createAvatars"></div><button class="btn" style="width:100%;margin-top:15px" id="createBtn">Crea stanza</button></div>
+   <div><h2>Unisciti agli amici</h2><label>Codice stanza</label><input id="joinCode" maxlength="6" placeholder="ABC123" style="text-transform:uppercase"><label>Il tuo nome</label><input id="joinName" maxlength="24" placeholder="Il tuo nickname"><label>Il tuo avatar</label><div class="avatar-pick" id="joinAvatars"></div><button class="btn secondary" style="width:100%;margin-top:15px" id="joinBtn">Entra nella stanza</button></div>
+  </div>
+ </div>
+</section>
+<section id="lobby" class="screen">
+ <div class="topline"><div><div class="sub">STANZA PRIVATA</div><h1 id="roomTitle">------</h1><p id="lobbyStatus">In attesa dei giocatori</p></div><button class="btn secondary" id="copyCode">Copia codice invito</button></div>
+ <div class="two">
+  <div class="panel"><h2>Abitanti del villaggio <span class="pill" id="playerCount">0/20</span></h2><div class="player-grid" id="lobbyPlayers"></div></div>
+  <div class="panel" id="configPanel"><h2>Regolamento personalizzato</h2><p class="small">Imposta quanti personaggi di ogni tipo partecipano. La somma deve coincidere con il numero dei giocatori. Abilità disponibili: eliminare, investigare, proteggere o nessuna.</p><div id="roleEditor"></div><button class="btn secondary" id="addRole" style="width:100%;margin-top:12px">+ Aggiungi ruolo</button><button class="btn" id="saveRoles" style="width:100%;margin-top:10px">Salva ruoli</button><div class="notice" id="roleTotal">Ruoli configurati: 7</div><button class="btn" id="startGame" style="width:100%">Inizia la partita</button><p class="small">Solo il creatore della stanza può modificare i ruoli e avviare la partita.</p></div>
+ </div>
+</section>
+<section id="game" class="screen">
+ <div class="topline"><div><div class="sub" id="phaseLabel">FASE</div><h1 id="phaseTitle">Notte</h1><p id="phaseNotice"></p></div><div class="pill" id="dayCount">Giorno 1</div></div>
+ <div class="two" style="margin-bottom:18px">
+  <div class="panel"><div class="sub">IL TUO RUOLO</div><div class="role-card"><h3 id="myRole">Ruolo segreto</h3><div id="myDescription" class="small"></div><div id="wolfInfo" class="small" style="margin-top:8px"></div></div><div id="actionArea"></div></div>
+  <div class="panel"><h2>Abitanti</h2><div class="player-grid" id="gamePlayers"></div></div>
+ </div>
+ <div class="game-layout">
+  <div class="panel"><div class="topline"><h2 style="margin:0">Piazza del villaggio</h2><span class="pill" id="chatMode">Chat comune</span></div><div id="dayChat" class="chatbox"></div><div class="chat-send"><input id="dayMessage" placeholder="Scrivi al villaggio..." maxlength="500"><button class="btn" id="sendDay">Invia</button></div></div>
+  <div class="panel"><div class="topline"><h2 style="margin:0">Cerchio dei lupi</h2><span class="pill">RISERVATA</span></div><p class="small">Visibile soltanto ai lupi durante la notte.</p><div id="wolfChat" class="chatbox"></div><div class="chat-send"><input id="wolfMessage" placeholder="Messaggio ai lupi..." maxlength="500"><button class="btn" id="sendWolf">Invia</button></div></div>
+ </div>
+</section>
+<section id="ended" class="screen"><div class="hero panel"><div style="font-size:55px">🏆</div><h1 id="winnerTitle">Partita conclusa</h1><p id="winnerText"></p><div id="finalPlayers" class="player-grid"></div><button class="btn secondary" style="margin-top:22px" onclick="location.reload()">Torna alla schermata iniziale</button></div></section>
+</main><footer>Prototipo multiplayer · Le stanze sono temporanee e risiedono nella memoria del server.</footer><div id="error"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io();
+const $=id=>document.getElementById(id);
+let state=null, myId=null, selectedCreate="🧙", selectedJoin="🧑", roles=[
+{id:"wolf",name:"Lupo",team:"wolves",count:2,ability:"kill",description:"Di notte scegliete una vittima."},
+{id:"villager",name:"Contadino",team:"village",count:3,ability:"none",description:"Trova i lupi e vota durante il giorno."},
+{id:"seer",name:"Veggente",team:"village",count:1,ability:"inspect",description:"Ogni notte controlla un giocatore."},
+{id:"healer",name:"Guaritore",team:"village",count:1,ability:"protect",description:"Ogni notte protegge un giocatore."}
+];
+const emojis=["🧙","🧑","🧝","🧛","🧟","🧚","🧔","👩","🦊","🐺","🦉","🎭"];
+function avatarPicker(el,which){$(el).innerHTML=emojis.map(e=>`<button class="avatar ${e===(which==="create"?selectedCreate:selectedJoin)?"selected":""}" data-emoji="${e}">${e}</button>`).join("");$(el).querySelectorAll("button").forEach(b=>b.onclick=()=>{if(which==="create")selectedCreate=b.dataset.emoji;else selectedJoin=b.dataset.emoji;avatarPicker(el,which)})}
+avatarPicker("createAvatars","create");avatarPicker("joinAvatars","join");
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active")}
+function error(t){$("error").textContent=t;$("error").style.display="block";setTimeout(()=>$("error").style.display="none",3500)}
+socket.on("connect",()=>{
+ myId=socket.id;
+ const savedCode=localStorage.getItem("lupusRoomCode"), savedToken=localStorage.getItem("lupusReconnectToken");
+ if(savedCode && savedToken) socket.emit("room:rejoin",{code:savedCode,reconnectToken:savedToken});
+});
+socket.on("error:message",error);
+socket.on("room:rejoin-failed",message=>{localStorage.removeItem("lupusRoomCode");localStorage.removeItem("lupusReconnectToken");error(message)});
+$("createBtn").onclick=()=>socket.emit("room:create",{name:$("createName").value,avatar:selectedCreate});
+$("joinBtn").onclick=()=>socket.emit("room:join",{code:$("joinCode").value,name:$("joinName").value,avatar:selectedJoin});
+socket.on("room:created",({code,reconnectToken})=>{localStorage.setItem("lupusRoomCode",code);localStorage.setItem("lupusReconnectToken",reconnectToken);$("roomTitle").textContent=code;});
+socket.on("room:joined",({code,reconnectToken})=>{localStorage.setItem("lupusRoomCode",code);localStorage.setItem("lupusReconnectToken",reconnectToken);});
+socket.on("room:rejoined",({code,reconnectToken})=>{localStorage.setItem("lupusRoomCode",code);localStorage.setItem("lupusReconnectToken",reconnectToken);error("Connessione ripristinata: sei rientrato nella partita.");});
+$("copyCode").onclick=()=>navigator.clipboard?.writeText(state?.code||"").then(()=>error("Codice copiato!"));
+function renderRoles(){
+ $("roleEditor").innerHTML=roles.map((r,i)=>`<div class="role-row" data-i="${i}">
+ <div><label>Nome ruolo</label><input data-k="name" value="${esc(r.name)}"></div>
+ <div><label>Squadra</label><select data-k="team"><option value="village" ${r.team==="village"?"selected":""}>Villaggio</option><option value="wolves" ${r.team==="wolves"?"selected":""}>Lupi</option></select></div>
+ <div><label>Quantità</label><input data-k="count" type="number" min="0" max="20" value="${r.count}"></div>
+ <div><label>Abilità</label><select data-k="ability"><option value="none" ${r.ability==="none"?"selected":""}>Nessuna</option><option value="kill" ${r.ability==="kill"?"selected":""}>Elimina</option><option value="inspect" ${r.ability==="inspect"?"selected":""}>Investiga</option><option value="protect" ${r.ability==="protect"?"selected":""}>Protegge</option></select></div>
+ <button class="btn danger" data-remove="${i}">×</button></div>`).join("");
+ $("roleEditor").querySelectorAll("input,select").forEach(el=>el.onchange=()=>{const row=el.closest(".role-row"),i=+row.dataset.i;roles[i][el.dataset.k]=el.dataset.k==="count"?+el.value:el.value;updateTotal()});
+ $("roleEditor").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{roles.splice(+b.dataset.remove,1);renderRoles()});updateTotal();
+}
+function updateTotal(){const n=roles.reduce((s,r)=>s+(+r.count||0),0);$("roleTotal").textContent=`Ruoli configurati: ${n} · Giocatori: ${state?.players?.length||0}`;$("roleTotal").style.color=state&&n!==state.players.length?"#e9a1a1":"#d4ad67"}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("addRole").onclick=()=>{roles.push({id:"role"+Date.now(),name:"Nuovo ruolo",team:"village",count:0,ability:"none",description:""});renderRoles()};
+$("saveRoles").onclick=()=>{document.querySelectorAll(".role-row").forEach(row=>{const i=+row.dataset.i;row.querySelectorAll("input,select").forEach(el=>roles[i][el.dataset.k]=el.dataset.k==="count"?+el.value:el.value)});socket.emit("room:configure",{roles});error("Configurazione inviata.")};
+$("startGame").onclick=()=>socket.emit("game:start");
+function renderPlayers(target,players,game=false){$(target).innerHTML=players.map(p=>`<div class="player ${p.alive?"":"dead"}"><div class="face">${p.avatar||"🧑"}</div><div class="name">${esc(p.name)}</div><div class="status">${p.alive?"In gioco":"Eliminato"}</div></div>`).join("")}
+socket.on("game:update",s=>{
+ state=s;$("roomTitle").textContent=s.code;$("playerCount").textContent=`${s.players.length}/20`;
+ if(s.phase==="lobby"){
+ show("lobby");$("lobbyStatus").textContent=s.players.length<5?"Servono almeno 5 giocatori per iniziare.":"Tutti pronti? Il narratore automatico è attivo.";
+ renderPlayers("lobbyPlayers",s.players);$("configPanel").style.display=s.hostId===myId?"block":"none";updateTotal();return;
+ }
+ if(s.phase==="ended"){localStorage.removeItem("lupusRoomCode");localStorage.removeItem("lupusReconnectToken");show("ended");$("winnerTitle").textContent=s.winner==="wolves"?"I lupi hanno vinto":"Il villaggio ha vinto";$("winnerText").textContent=s.notice;renderPlayers("finalPlayers",s.players);return}
+ show("game");$("phaseTitle").textContent=s.phase==="night"?"È notte":"È giorno";$("phaseLabel").textContent=s.phase==="night"?"FASE NOTTURNA":"FASE DIURNA";$("phaseNotice").textContent=s.notice||"";$("dayCount").textContent=`Giorno ${s.day}`;
+ $("myRole").textContent=s.myRole?.name||"Ruolo segreto";$("myDescription").textContent=s.myRole?.description||"";
+ $("wolfInfo").textContent=s.wolves?.length? "Complici: "+s.wolves.map(w=>w.name).join(", "):"";
+ renderPlayers("gamePlayers",s.players,true);
+ const alive=s.players.filter(p=>p.alive&&p.id!==myId);
+ const ability=s.myRole?.ability;
+ if(s.phase==="night"&&ability&&ability!=="none"){
+  $("actionArea").innerHTML=`<h3>Azione notturna</h3><p class="small">${ability==="kill"?"Scegliete la vittima.":ability==="inspect"?"Scegli un giocatore da investigare.":"Scegli chi proteggere."}</p><div class="action-list">${alive.filter(p=>ability!=="kill"||!s.wolves.some(w=>w.id===p.id)).map(p=>`<button class="btn secondary" data-action="${p.id}" ${s.nightDone?"disabled":""}>${p.avatar} ${esc(p.name)}</button>`).join("")}</div>${s.nightDone?'<p class="gold small">Azione registrata. Attendi gli altri.</p>':""}`;
+  $("actionArea").querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>socket.emit("night:act",{targetId:b.dataset.action}));
+ }else if(s.phase==="day"){
+  $("actionArea").innerHTML=`<h3>Votazione del villaggio</h3><p class="small">${s.voted?"Hai già votato. Attendi gli altri.":"Scegli chi mandare al rogo."}</p><div class="action-list">${alive.map(p=>`<button class="btn secondary" data-vote="${p.id}" ${s.voted?"disabled":""}>${p.avatar} ${esc(p.name)}</button>`).join("")}</div>`;
+  $("actionArea").querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>{if(confirm("Confermi il voto? Non potrai cambiarlo."))socket.emit("vote:cast",{targetId:b.dataset.vote})});
+ }else $("actionArea").innerHTML='<p class="muted">Attendi la fase successiva.</p>';
+ const dayMsgs=s.messages.filter(m=>m.channel==="day"),wolfMsgs=s.messages.filter(m=>m.channel==="wolves");
+ renderChat("dayChat",dayMsgs);renderChat("wolfChat",wolfMsgs);
+ $("dayMessage").disabled=s.phase!=="day"||!s.players.find(p=>p.id===myId)?.alive;
+ $("sendDay").disabled=$("dayMessage").disabled;
+ const isWolf=s.myRole?.team==="wolves"&&s.phase==="night";
+ $("wolfMessage").disabled=!isWolf;$("sendWolf").disabled=!isWolf;
+});
+socket.on("game:private",m=>error(m.text));
+function renderChat(id,msgs){const box=$(id);box.innerHTML=msgs.map(m=>`<div class="msg"><b>${esc(m.playerName)}</b>: ${esc(m.text)}<span class="time">${new Date(m.time).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("");box.scrollTop=box.scrollHeight}
+$("sendDay").onclick=()=>send("dayMessage","day");$("dayMessage").onkeydown=e=>{if(e.key==="Enter")send("dayMessage","day")};
+$("sendWolf").onclick=()=>send("wolfMessage","wolves");$("wolfMessage").onkeydown=e=>{if(e.key==="Enter")send("wolfMessage","wolves")};
+function send(input,channel){const v=$(input).value.trim();if(v){socket.emit("chat:send",{channel,text:v});$(input).value=""}}
+renderRoles();
+</script>
+</body></html>
